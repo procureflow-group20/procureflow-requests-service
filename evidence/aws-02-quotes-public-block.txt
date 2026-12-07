@@ -1,0 +1,10 @@
+$ aws s3api get-public-access-block --bucket procureflow-quotes
+
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}

@@ -1,0 +1,22 @@
+$ aws lambda get-function --function-name requests-service --query Configuration.{Name:FunctionName,Runtime:Runtime,Handler:Handler,Role:Role,Memory:MemorySize,Timeout:Timeout,Env:Environment.Variables}
+
+{
+    "Name": "requests-service",
+    "Runtime": "nodejs24.x",
+    "Handler": "lambda.handler",
+    "Role": "arn:aws:iam::000000000000:role/requests-service-role",
+    "Memory": 256,
+    "Timeout": 10,
+    "Env": {
+        "SERVICE_NAME": "requests-service",
+        "NODE_ENV": "production",
+        "DB_SECRET_ID": "procureflow/requests/db",
+        "JWT_SECRET_ID": "procureflow/jwt",
+        "EVENT_BUS": "procureflow-events",
+        "ALLOWED_ORIGINS": "http://localhost:4566",
+        "DB_POOL_MAX": "2",
+        "FX_TABLE": "fx-rate-cache",
+        "QUOTES_BUCKET": "procureflow-quotes",
+        "S3_PUBLIC_ENDPOINT": "http://localhost:4566"
+    }
+}

@@ -1,0 +1,23 @@
+$ aws dynamodb scan --table-name fx-rate-cache
+
+{
+    "Items": [
+        {
+            "currency": {
+                "S": "USD"
+            },
+            "rateToEgp": {
+                "N": "54.658948"
+            },
+            "providerUpdatedAt": {
+                "S": "2026-11-26T00:02:31.000Z"
+            },
+            "ttl": {
+                "N": "1795739021"
+            }
+        }
+    ],
+    "Count": 1,
+    "ScannedCount": 1,
+    "ConsumedCapacity": null
+}

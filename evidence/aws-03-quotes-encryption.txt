@@ -1,0 +1,13 @@
+$ aws s3api get-bucket-encryption --bucket procureflow-quotes
+
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,30 @@
+$ aws cloudwatch describe-alarms --alarm-names procureflow-requests-403
+
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "procureflow-requests-403",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:000000000000:alarm:procureflow-requests-403",
+            "AlarmConfigurationUpdatedTimestamp": "2026-11-26T15:52:19+02:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold evaluated with missing datapoints treated as not breaching: 0 datapoint(s) breaching the threshold.",
+            "StateUpdatedTimestamp": "2026-11-26T15:52:25+02:00",
+            "MetricName": "Forbidden403",
+            "Namespace": "ProcureFlow",
+            "Statistic": "Sum",
+            "Dimensions": [],
+            "Period": 300,
+            "EvaluationPeriods": 1,
+            "Threshold": 10.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-11-26T15:52:25+02:00"
+        }
+    ],
+    "CompositeAlarms": [],
+    "LogAlarms": []
+}

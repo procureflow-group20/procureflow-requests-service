@@ -1,0 +1,16 @@
+$ aws apigatewayv2 get-apis
+
+{
+    "Items": [
+        {
+            "ApiEndpoint": "https://289590a224.execute-api.us-east-1.amazonaws.com",
+            "ApiId": "289590a224",
+            "ApiKeySelectionExpression": "$request.header.x-api-key",
+            "CreatedDate": "2026-11-26T13:47:22.071000+00:00",
+            "DisableExecuteApiEndpoint": false,
+            "Name": "procureflow-api",
+            "ProtocolType": "HTTP",
+            "RouteSelectionExpression": "${request.method} ${request.path}"
+        }
+    ]
+}

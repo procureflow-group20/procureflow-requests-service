@@ -1,0 +1,381 @@
+{
+  "info": {
+    "name": "Requests Service - Evidence (Youssef Ghazy 236220)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run in order with the Collection Runner. Variables: baseUrl = API Gateway URL, password = demo SEED_PASSWORD."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://289590a224.execute-api.localhost.floci.io:4566"
+    },
+    {
+      "key": "password",
+      "value": "Demo123456"
+    },
+    {
+      "key": "validUntil",
+      "value": "2027-01-31"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Setup (logins)",
+      "item": [
+        {
+          "name": "Login emp (ahmed@procureflow.test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('tok_emp', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ahmed@procureflow.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login omar (omar@procureflow.test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('tok_omar', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"omar@procureflow.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login mgr (it.manager@procureflow.test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('tok_mgr', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"it.manager@procureflow.test\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Vendors (pick first)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('vendorId', pm.response.json().vendors[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_emp}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/vendors"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 Requests Service checks",
+      "item": [
+        {
+          "name": "1. Create a valid request -> 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('reqId', pm.response.json().request.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_emp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman test laptops\",\n  \"description\": \"Created by Postman\",\n  \"quantity\": 1,\n  \"suggestedPriority\": \"HIGH\",\n  \"quotes\": [\n    {\n      \"vendorId\": \"{{vendorId}}\",\n      \"quoteNumber\": \"PM-001\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"validUntil\": \"{{validUntil}}\",\n      \"selected\": true\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Negative amount / missing title -> 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_emp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"x\",\n  \"quantity\": 1,\n  \"suggestedPriority\": \"HIGH\",\n  \"quotes\": [\n    {\n      \"vendorId\": \"{{vendorId}}\",\n      \"quoteNumber\": \"PM-001\",\n      \"amount\": -1,\n      \"currency\": \"USD\",\n      \"validUntil\": \"{{validUntil}}\",\n      \"selected\": true\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Unsupported currency (XYZ) -> 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_emp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bad currency\",\n  \"description\": \"Created by Postman\",\n  \"quantity\": 1,\n  \"suggestedPriority\": \"HIGH\",\n  \"quotes\": [\n    {\n      \"vendorId\": \"{{vendorId}}\",\n      \"quoteNumber\": \"PM-001\",\n      \"amount\": 500,\n      \"currency\": \"XYZ\",\n      \"validUntil\": \"{{validUntil}}\",\n      \"selected\": true\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Omar opens Ahmed's request -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_omar}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests/{{reqId}}"
+          }
+        },
+        {
+          "name": "5a. (setup) Manager forwards the request -> 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_mgr}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/manager/requests/{{reqId}}/forward",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"finalPriority\": \"HIGH\",\n  \"note\": \"Approved for finance\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5b. Edit after the manager forwarded it -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_emp}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests/{{reqId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Edited after forward\",\n  \"description\": \"Created by Postman\",\n  \"quantity\": 1,\n  \"suggestedPriority\": \"HIGH\",\n  \"quotes\": [\n    {\n      \"vendorId\": \"{{vendorId}}\",\n      \"quoteNumber\": \"PM-001\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"validUntil\": \"{{validUntil}}\",\n      \"selected\": true\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "6. No token -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requests"
+          }
+        },
+        {
+          "name": "7. Manager token on POST /api/requests -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_mgr}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman test laptops\",\n  \"description\": \"Created by Postman\",\n  \"quantity\": 1,\n  \"suggestedPriority\": \"HIGH\",\n  \"quotes\": [\n    {\n      \"vendorId\": \"{{vendorId}}\",\n      \"quoteNumber\": \"PM-001\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"validUntil\": \"{{validUntil}}\",\n      \"selected\": true\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

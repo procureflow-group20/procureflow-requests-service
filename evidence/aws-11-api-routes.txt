@@ -1,0 +1,22 @@
+$ aws apigatewayv2 get-routes --api-id 289590a224 --query Items[?contains(RouteKey,'/api/requests')].RouteKey
+
+[
+    "OPTIONS /api/requests",
+    "OPTIONS /api/requests/{id}/resubmit",
+    "POST /api/requests/{id}/quotes/{quoteId}/upload",
+    "GET /api/requests",
+    "POST /api/requests",
+    "OPTIONS /api/requests/{id}",
+    "POST /api/requests/{id}/messages",
+    "PUT /api/requests/{id}",
+    "DELETE /api/requests/{id}",
+    "POST /api/requests/{id}/resubmit",
+    "GET /api/requests/{id}/quotes/{quoteId}/file",
+    "GET /api/requests/{id}",
+    "OPTIONS /api/requests/fx-rate",
+    "GET /api/requests/health",
+    "GET /api/requests/fx-rate",
+    "OPTIONS /api/requests/{id}/quotes/{quoteId}/file",
+    "OPTIONS /api/requests/{id}/messages",
+    "OPTIONS /api/requests/{id}/quotes/{quoteId}/upload"
+]

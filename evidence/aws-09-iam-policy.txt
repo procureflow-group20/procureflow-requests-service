@@ -1,0 +1,54 @@
+$ aws iam get-role-policy --role-name requests-service-role --policy-name requests-service-role-policy
+
+{
+    "RoleName": "requests-service-role",
+    "PolicyName": "requests-service-role-policy",
+    "PolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "QuoteFilesInOwnBucketOnly",
+                "Effect": "Allow",
+                "Action": [
+                    "s3:PutObject",
+                    "s3:GetObject"
+                ],
+                "Resource": "arn:aws:s3:::procureflow-quotes/quotes/*"
+            },
+            {
+                "Sid": "ExchangeRateCacheOnly",
+                "Effect": "Allow",
+                "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:PutItem"
+                ],
+                "Resource": "arn:aws:dynamodb:us-east-1:000000000000:table/fx-rate-cache"
+            },
+            {
+                "Sid": "PublishToProcureFlowBusOnly",
+                "Effect": "Allow",
+                "Action": "events:PutEvents",
+                "Resource": "arn:aws:events:us-east-1:000000000000:event-bus/procureflow-events"
+            },
+            {
+                "Sid": "OwnSecretsOnly",
+                "Effect": "Allow",
+                "Action": "secretsmanager:GetSecretValue",
+                "Resource": [
+                    "arn:aws:secretsmanager:us-east-1:000000000000:secret:procureflow/requests/db-*",
+                    "arn:aws:secretsmanager:us-east-1:000000000000:secret:procureflow/jwt-*"
+                ]
+            },
+            {
+                "Sid": "OwnLogGroupOnly",
+                "Effect": "Allow",
+                "Action": [
+                    "logs:CreateLogGroup",
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                ],
+                "Resource": "arn:aws:logs:us-east-1:000000000000:log-group:/aws/lambda/requests-service:*"
+            }
+        ]
+    }
+}

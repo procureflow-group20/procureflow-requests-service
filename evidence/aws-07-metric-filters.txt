@@ -1,0 +1,48 @@
+$ aws logs describe-metric-filters --log-group-name /aws/lambda/requests-service
+
+{
+    "metricFilters": [
+        {
+            "filterName": "Forbidden403",
+            "filterPattern": "{ $.action = \"HTTP_403\" }",
+            "metricTransformations": [
+                {
+                    "metricName": "Forbidden403",
+                    "metricNamespace": "ProcureFlow",
+                    "metricValue": "1",
+                    "defaultValue": 0.0
+                }
+            ],
+            "creationTime": 1795701133596,
+            "logGroupName": "/aws/lambda/requests-service"
+        },
+        {
+            "filterName": "FxApiUnavailable",
+            "filterPattern": "{ $.action = \"FX_API_UNAVAILABLE\" }",
+            "metricTransformations": [
+                {
+                    "metricName": "FxApiUnavailable",
+                    "metricNamespace": "ProcureFlow",
+                    "metricValue": "1",
+                    "defaultValue": 0.0
+                }
+            ],
+            "creationTime": 1795701135895,
+            "logGroupName": "/aws/lambda/requests-service"
+        },
+        {
+            "filterName": "QuoteFileRejected",
+            "filterPattern": "{ $.action = \"QUOTE_FILE_SIGNATURE_MISMATCH\" }",
+            "metricTransformations": [
+                {
+                    "metricName": "QuoteFileRejected",
+                    "metricNamespace": "ProcureFlow",
+                    "metricValue": "1",
+                    "defaultValue": 0.0
+                }
+            ],
+            "creationTime": 1795701138186,
+            "logGroupName": "/aws/lambda/requests-service"
+        }
+    ]
+}

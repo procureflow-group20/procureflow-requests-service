@@ -1,0 +1,19 @@
+# requests-service routes (owner: Youssef Ghazy)
+GET /api/requests/health
+GET /api/requests/fx-rate
+POST /api/requests
+GET /api/requests
+GET /api/requests/{id}
+PUT /api/requests/{id}
+DELETE /api/requests/{id}
+POST /api/requests/{id}/quotes/{quoteId}/upload
+GET /api/requests/{id}/quotes/{quoteId}/file
+POST /api/requests/{id}/messages
+POST /api/requests/{id}/resubmit
+OPTIONS /api/requests
+OPTIONS /api/requests/fx-rate
+OPTIONS /api/requests/{id}
+OPTIONS /api/requests/{id}/quotes/{quoteId}/upload
+OPTIONS /api/requests/{id}/quotes/{quoteId}/file
+OPTIONS /api/requests/{id}/messages
+OPTIONS /api/requests/{id}/resubmit
